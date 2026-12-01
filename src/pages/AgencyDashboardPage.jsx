@@ -8,7 +8,6 @@ import CarForm from '../components/admin/CarForm';
 import FleetTable from '../components/admin/FleetTable';
 import BookingsTable from '../components/admin/BookingsTable';
 
-// Dashboard d'une agence partenaire : elle ne voit et ne gère que ses propres véhicules
 export default function AgencyDashboardPage() {
   const { cars, agencies, bookings, addCar, currentUser } = useApp();
   const navigate = useNavigate();
@@ -21,7 +20,6 @@ export default function AgencyDashboardPage() {
 
   useEffect(() => {
     document.title = 'Espace Agence | AtlasCar Maroc';
-    // Pas connecté en tant qu'agence (ou agence supprimée par l'admin) : retour à la connexion
     if (!agency) {
       navigate('/login');
     }

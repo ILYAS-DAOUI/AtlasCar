@@ -1,6 +1,5 @@
 import React from 'react';
 
-// items = [{ label, value, color? }]
 export default function StatsGrid({ items }) {
   return (
     <div className="stats-grid">

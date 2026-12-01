@@ -15,7 +15,6 @@ export default function AdminDashboardPage() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('fleet');
   const [showAddForm, setShowAddForm] = useState(false);
-  // 'all' = toutes les agences, 'hq' = siège AtlasCar, sinon id d'une agence
   const [agencyFilter, setAgencyFilter] = useState('all');
 
   useEffect(() => {

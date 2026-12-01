@@ -15,7 +15,6 @@ function statusClass(status) {
   return 'pill pill-gray';
 }
 
-// Tableau des réservations avec gestion du statut (louée → restituée / annulée)
 export default function BookingsTable({ bookings, showAgency = false, allowDelete = false }) {
   const { cars, agencies, updateBookingStatus, cancelBooking } = useApp();
 

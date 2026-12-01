@@ -6,7 +6,6 @@ import { fleetStats, bookingTotals, bookingAgencyId } from '../../utils/stats';
 
 const labelStyle = { fontSize: '0.84rem', fontWeight: 600 };
 
-// Onglet « Agences » du dashboard Admin : création des comptes + statistiques par agence
 export default function AgenciesPanel() {
   const { agencies, cars, bookings, addAgency, deleteAgency, updateAgencyPassword } = useApp();
 
@@ -61,7 +60,6 @@ export default function AgenciesPanel() {
     }
   };
 
-  // Lignes du tableau : chaque agence + le siège AtlasCar s'il possède des véhicules
   const statsFor = (agencyId) => ({
     ...fleetStats(
       cars.filter((c) => (c.agencyId || null) === agencyId),

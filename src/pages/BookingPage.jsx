@@ -12,7 +12,6 @@ export default function BookingPage() {
   const { cars, bookings, addBooking, currentUser } = useApp();
 
   const car = cars.find((c) => c.id === id) || cars[0];
-  // Stock : le véhicule n'est réservable que s'il reste au moins une unité
   const stock = carStats(car, bookings);
   const bookable = isCarBookable(car, bookings);
 

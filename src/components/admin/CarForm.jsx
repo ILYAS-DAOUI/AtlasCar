@@ -6,12 +6,6 @@ const DEFAULT_IMAGE =
 
 const labelStyle = { fontSize: '0.84rem', fontWeight: 600 };
 
-/**
- * Formulaire d'ajout de véhicule, partagé entre l'espace Admin et l'espace Agence.
- *  - agency   : (dashboard agence) le véhicule appartient à cette agence, dans sa ville
- *  - agencies : (dashboard admin) liste des agences pour choisir le propriétaire
- *  - onCreate : reçoit le véhicule prêt à être enregistré
- */
 export default function CarForm({ agency = null, agencies = [], onCreate }) {
   const [ownerId, setOwnerId] = useState('');
   const [name, setName] = useState('');
@@ -26,7 +20,6 @@ export default function CarForm({ agency = null, agencies = [], onCreate }) {
   const [selectedCities, setSelectedCities] = useState(['Casablanca', 'Marrakech', 'Rabat']);
   const [image, setImage] = useState(DEFAULT_IMAGE);
 
-  // Propriétaire : l'agence connectée, ou celle choisie par l'admin (vide = siège AtlasCar)
   const owner = agency || agencies.find((a) => a.id === ownerId) || null;
 
   const handleCityToggle = (city) => {

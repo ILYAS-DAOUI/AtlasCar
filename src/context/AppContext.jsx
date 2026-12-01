@@ -15,7 +15,6 @@ function readStorage(key, fallback) {
   }
 }
 
-// Anciennes données (sans stock ni agence) : on complète les champs manquants
 const normalizeCar = (car) => ({
   ...car,
   quantity: Number(car.quantity ?? 3),
@@ -23,7 +22,6 @@ const normalizeCar = (car) => ({
 });
 
 export function AppProvider({ children }) {
-  // On ignore les entrées vides/corrompues (ex: ancien tableau avec un "trou" sauvegardé en null)
   const [cars, setCars] = useState(() =>
     readStorage('AtlasCar_fleet', INITIAL_CARS_FLEET)
       .filter((car) => car && car.id)
@@ -60,7 +58,6 @@ export function AppProvider({ children }) {
     }
   }, [currentUser]);
 
-  /* ---------------- Véhicules ---------------- */
 
   const addCar = (newCar) => {
     setCars((prev) => [normalizeCar(newCar), ...prev]);
@@ -97,13 +94,11 @@ export function AppProvider({ children }) {
     setCars(INITIAL_CARS_FLEET.map(normalizeCar));
   };
 
-  /* ---------------- Réservations ---------------- */
 
   const addBooking = (booking) => {
     setBookings((prev) => [booking, ...prev]);
   };
 
-  // Suppression définitive d'une réservation
   const cancelBooking = (reference) => {
     setBookings((prev) => prev.filter((b) => b.reference !== reference));
   };
@@ -114,7 +109,6 @@ export function AppProvider({ children }) {
     );
   };
 
-  /* ---------------- Agences (comptes partenaires) ---------------- */
 
   const addAgency = ({ name, city, email, password }) => {
     const cleanEmail = email.trim().toLowerCase();
@@ -126,7 +120,6 @@ export function AppProvider({ children }) {
       return { success: false, message: 'Cet e-mail est déjà utilisé.' };
     }
 
-    // Code agence : AG- + 3 lettres de la ville + 3 chiffres (ex: AG-RAB482)
     const prefix = city
       .normalize('NFD')
       .replace(/[̀-ͯ]/g, '')
@@ -158,15 +151,12 @@ export function AppProvider({ children }) {
     );
   };
 
-  // Supprime l'agence et tous ses véhicules (l'historique des réservations est conservé)
   const deleteAgency = (agencyId) => {
     setAgencies((prev) => prev.filter((a) => a.id !== agencyId));
     setCars((prev) => prev.filter((car) => car.agencyId !== agencyId));
   };
 
-  /* ---------------- Authentification ---------------- */
 
-  // identifier = e-mail (admin / agence / client) ou code agence
   const login = (identifier, password) => {
     const id = identifier.trim().toLowerCase();
 

@@ -17,7 +17,6 @@ function remainingClass(remaining) {
   return 'pill pill-green';
 }
 
-// Tableau de la flotte : stock, véhicules loués, restants, disponibilité, suppression
 export default function FleetTable({ cars, showAgency = false }) {
   const {
     bookings,

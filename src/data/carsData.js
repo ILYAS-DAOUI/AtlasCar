@@ -68,7 +68,6 @@ export const MOROCCO_AGENCIES = [
       { id: 'ozz-aero', name: 'Location de voiture Ouarzazate Aéroport', address: 'Aéroport de Ouarzazate' },
     ],
   },
-  // المدن الجديدة لي طلبتي:
   {
     city: 'Dakhla',
     agencies: [
