@@ -3,6 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, ShieldCheck, AlertCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
+const DEMO_ACCESS = [
+  { label: 'Admin', id: 'admin@AtlasCar.ma', password: 'admin123' },
+  { label: 'Agence Casablanca', id: 'AG-CASA', password: 'agence123' },
+  { label: 'Agence Marrakech', id: 'marrakech@atlascar.ma', password: 'agence123' },
+];
+
 export default function LoginPage() {
   const { login, currentUser } = useApp();
   const navigate = useNavigate();
@@ -15,6 +21,8 @@ export default function LoginPage() {
     document.title = 'Connexion | AtlasCar Maroc';
     if (currentUser?.role === 'admin') {
       navigate('/admin');
+    } else if (currentUser?.role === 'agency') {
+      navigate('/agence');
     }
   }, [currentUser, navigate]);
 
@@ -25,6 +33,8 @@ export default function LoginPage() {
     if (result.success) {
       if (result.role === 'admin') {
         navigate('/admin');
+      } else if (result.role === 'agency') {
+        navigate('/agence');
       } else {
         navigate('/mes-reservations');
       }
@@ -63,7 +73,7 @@ export default function LoginPage() {
             </div>
             <h1 style={{ fontSize: '1.45rem', fontWeight: 800 }}>Connexion à votre espace</h1>
             <p style={{ fontSize: '0.88rem', color: '#6b7280', marginTop: 4 }}>
-              Accédez à l&apos;espace Administrateur ou à votre compte client
+              Administrateur, agence partenaire ou client
             </p>
           </div>
 
@@ -76,13 +86,32 @@ export default function LoginPage() {
               fontSize: '0.82rem',
               color: '#166534',
               marginBottom: 18,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
             }}
           >
-            <strong>Accès Démo Admin :</strong>
-            <br />
-            Email : <code>admin@AtlasCar.ma</code>
-            <br />
-            Mot de passe : <code>admin123</code>
+            <strong>Accès démo :</strong>
+            {DEMO_ACCESS.map((d) => (
+              <div
+                key={d.label}
+                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}
+              >
+                <span>
+                  {d.label} : <code>{d.id}</code> / <code>{d.password}</code>
+                </span>
+                <button
+                  type="button"
+                  className="btn-small"
+                  onClick={() => {
+                    setEmail(d.id);
+                    setPassword(d.password);
+                  }}
+                >
+                  Utiliser
+                </button>
+              </div>
+            ))}
           </div>
 
           {error && (
@@ -107,12 +136,14 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="field-group">
-              <label style={{ fontSize: '0.85rem', fontWeight: 600 }}>Adresse e-mail</label>
+              <label style={{ fontSize: '0.85rem', fontWeight: 600 }}>
+                E-mail ou code agence
+              </label>
               <div className="input-box">
                 <Mail size={17} color="#6b7280" />
                 <input
-                  type="email"
-                  placeholder="admin@AtlasCar.ma"
+                  type="text"
+                  placeholder="votre@email.ma ou AG-XXX"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

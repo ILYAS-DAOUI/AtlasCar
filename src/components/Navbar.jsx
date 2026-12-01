@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Globe, Car, CalendarCheck, Tag, Phone, LogIn, ShieldCheck, LogOut } from 'lucide-react';
+import { Globe, Car, CalendarCheck, Tag, Phone, LogIn, ShieldCheck, LogOut, Building2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export default function Navbar() {
@@ -59,16 +59,41 @@ export default function Navbar() {
               </span>
             </NavLink>
           )}
+          {currentUser?.role === 'agency' && (
+            <NavLink
+              to="/agence"
+              style={{
+                color: '#009900',
+                background: '#ecfdf5',
+                padding: '4px 10px',
+                borderRadius: 6,
+                border: '1px solid #a7f3d0',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Building2 size={16} /> Espace Agence
+              </span>
+            </NavLink>
+          )}
         </nav>
 
         <div className="nav-actions">
           {currentUser ? (
             <>
               <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#374151' }}>
-                {currentUser.role === 'admin' ? '👑 Admin' : `👤 ${currentUser.name}`}
+                {currentUser.role === 'admin'
+                  ? '👑 Admin'
+                  : currentUser.role === 'agency'
+                  ? `🏢 ${currentUser.name}`
+                  : `👤 ${currentUser.name}`}
               </span>
               {currentUser.role === 'admin' && (
                 <Link to="/admin" className="btn-green" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>
+                  Dashboard
+                </Link>
+              )}
+              {currentUser.role === 'agency' && (
+                <Link to="/agence" className="btn-green" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>
                   Dashboard
                 </Link>
               )}

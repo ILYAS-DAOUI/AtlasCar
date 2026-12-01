@@ -1,47 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Plus,
-  Trash2,
-  CheckCircle2,
-  XCircle,
-  Car,
-  CalendarCheck,
-  RotateCcw,
-  ShieldCheck,
-} from 'lucide-react';
+import { Plus, Car, CalendarCheck, RotateCcw, ShieldCheck, Building2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { MOROCCO_AGENCIES, VEHICLE_CATEGORIES } from '../data/carsData';
+import { fleetStats, bookingTotals, bookingAgencyId } from '../utils/stats';
+import StatsGrid from '../components/admin/StatsGrid';
+import CarForm from '../components/admin/CarForm';
+import FleetTable from '../components/admin/FleetTable';
+import BookingsTable from '../components/admin/BookingsTable';
+import AgenciesPanel from '../components/admin/AgenciesPanel';
 
 export default function AdminDashboardPage() {
-  const {
-    cars,
-    addCar,
-    toggleCarAvailability,
-    updateCarPrice,
-    deleteCar,
-    resetDefaultFleet,
-    bookings,
-    cancelBooking,
-    currentUser,
-  } = useApp();
+  const { cars, agencies, bookings, addCar, resetDefaultFleet, currentUser } = useApp();
 
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('fleet');
   const [showAddForm, setShowAddForm] = useState(false);
-
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState('voiture');
-  const [transmission, setTransmission] = useState('Automatique');
-  const [fuel, setFuel] = useState('Diesel');
-  const [seats, setSeats] = useState(5);
-  const [bags, setBags] = useState(2);
-  const [pricePerDay, setPricePerDay] = useState(350);
-  const [available, setAvailable] = useState(true);
-  const [selectedCities, setSelectedCities] = useState(['Casablanca', 'Marrakech', 'Rabat']);
-  const [image, setImage] = useState(
-    'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80'
-  );
+  // 'all' = toutes les agences, 'hq' = siège AtlasCar, sinon id d'une agence
+  const [agencyFilter, setAgencyFilter] = useState('all');
 
   useEffect(() => {
     document.title = 'Dashboard Admin | AtlasCar Maroc';
@@ -54,48 +29,25 @@ export default function AdminDashboardPage() {
     return null;
   }
 
-  const handleCityToggle = (city) => {
-    setSelectedCities((prev) =>
-      prev.includes(city) ? prev.filter((c) => c !== city) : [...prev, city]
-    );
+  const global = { ...fleetStats(cars, bookings), ...bookingTotals(bookings) };
+
+  const matchesFilter = (agencyId) => {
+    if (agencyFilter === 'all') return true;
+    if (agencyFilter === 'hq') return !agencyId;
+    return agencyId === agencyFilter;
   };
 
-  const handleCreateCar = (e) => {
-    e.preventDefault();
-    const catObj = VEHICLE_CATEGORIES.find((c) => c.id === category);
-    const newCar = {
-      id: `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
-      name,
-      category,
-      categoryLabel: catObj ? catObj.title : 'Voiture',
-      transmission,
-      fuel,
-      seats: Number(seats),
-      bags: Number(bags),
-      ac: true,
-      available,
-      pricePerDay: Number(pricePerDay),
-      cities: selectedCities.length > 0 ? selectedCities : ['Casablanca'],
-      image:
-        image.trim() ||
-        'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80',
-    };
+  const visibleCars = cars.filter((c) => matchesFilter(c.agencyId));
+  const visibleBookings = bookings.filter((b) => matchesFilter(bookingAgencyId(b, cars)));
 
+  const handleCreateCar = (newCar) => {
     addCar(newCar);
-    setName('');
-    setPricePerDay(350);
-    setAvailable(true);
     setShowAddForm(false);
   };
-
-  const availableCount = cars.filter((c) => c.available !== false).length;
-  const unavailableCount = cars.length - availableCount;
-  const totalRevenue = bookings.reduce((sum, b) => sum + Number(b.totalPrice || 0), 0);
 
   return (
     <div className="section-block" style={{ background: '#f8fafc' }}>
       <div className="container">
-
         <div
           style={{
             display: 'flex',
@@ -120,211 +72,32 @@ export default function AdminDashboardPage() {
             >
               <ShieldCheck size={17} /> Panneau d&apos;administration
             </div>
-            <h1 className="section-title">Gestion de la flotte & des réservations</h1>
+            <h1 className="section-title">Supervision des agences, de la flotte & des réservations</h1>
           </div>
 
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button
-              type="button"
-              onClick={() => setShowAddForm(!showAddForm)}
-              className="btn-yellow"
-              style={{ padding: '10px 18px' }}
-            >
-              <Plus size={18} />
-              {showAddForm ? 'Fermer le formulaire' : 'Ajouter un véhicule'}
-            </button>
-          </div>
-        </div>
-
-        <div className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-label">Total Flotte</div>
-            <div className="stat-value">{cars.length} véhicules</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Disponibles à la location</div>
-            <div className="stat-value" style={{ color: '#009900' }}>
-              {availableCount}
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Indisponibles / Loués</div>
-            <div className="stat-value" style={{ color: '#dc2626' }}>
-              {unavailableCount}
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">Chiffre d&apos;affaires réservations</div>
-            <div className="stat-value">{totalRevenue} MAD</div>
-          </div>
-        </div>
-
-        {showAddForm && (
-          <form
-            onSubmit={handleCreateCar}
-            style={{
-              background: '#ffffff',
-              border: '1px solid #d1d5db',
-              borderRadius: 12,
-              padding: 24,
-              marginBottom: 28,
-              boxShadow: '0 8px 20px rgba(0,0,0,0.05)',
-            }}
+          <button
+            type="button"
+            onClick={() => setShowAddForm(!showAddForm)}
+            className="btn-yellow"
+            style={{ padding: '10px 18px' }}
           >
-            <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: 16 }}>
-              Ajouter un nouveau véhicule au catalogue
-            </h2>
+            <Plus size={18} />
+            {showAddForm ? 'Fermer le formulaire' : 'Ajouter un véhicule'}
+          </button>
+        </div>
 
-            <div className="offers-grid" style={{ marginBottom: 14 }}>
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Modèle du véhicule *</label>
-                <input
-                  type="text"
-                  placeholder="Ex: Volkswagen Golf 8 GTD"
-                  className="input-box"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
-              </div>
+        <StatsGrid
+          items={[
+            { label: 'Agences partenaires', value: agencies.length },
+            { label: 'Véhicules en stock (unités)', value: global.units },
+            { label: 'Loués actuellement', value: global.rented, color: '#d97706' },
+            { label: 'Restants disponibles', value: global.remaining, color: '#009900' },
+            { label: 'Locations réalisées via le site', value: global.rentals },
+            { label: "Chiffre d'affaires", value: `${global.revenue} MAD` },
+          ]}
+        />
 
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Catégorie</label>
-                <select
-                  className="input-box"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                >
-                  {VEHICLE_CATEGORIES.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="categories-grid" style={{ marginBottom: 14 }}>
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Prix / jour (MAD)</label>
-                <input
-                  type="number"
-                  min="100"
-                  className="input-box"
-                  value={pricePerDay}
-                  onChange={(e) => setPricePerDay(e.target.value)}
-                  required
-                />
-              </div>
-
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Boîte de vitesses</label>
-                <select
-                  className="input-box"
-                  value={transmission}
-                  onChange={(e) => setTransmission(e.target.value)}
-                >
-                  <option value="Automatique">Automatique</option>
-                  <option value="Manuelle">Manuelle</option>
-                </select>
-              </div>
-
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Carburant</label>
-                <select
-                  className="input-box"
-                  value={fuel}
-                  onChange={(e) => setFuel(e.target.value)}
-                >
-                  <option value="Diesel">Diesel</option>
-                  <option value="Essence">Essence</option>
-                  <option value="Hybride">Hybride</option>
-                  <option value="Électrique">Électrique</option>
-                </select>
-              </div>
-
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Statut initial</label>
-                <select
-                  className="input-box"
-                  value={available ? 'true' : 'false'}
-                  onChange={(e) => setAvailable(e.target.value === 'true')}
-                >
-                  <option value="true">Disponible immédiatement</option>
-                  <option value="false">Indisponible (Bientôt disponible)</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="offers-grid" style={{ marginBottom: 14 }}>
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Nombre de places</label>
-                <input
-                  type="number"
-                  min="2"
-                  max="9"
-                  className="input-box"
-                  value={seats}
-                  onChange={(e) => setSeats(e.target.value)}
-                />
-              </div>
-
-              <div className="field-group">
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Nombre de bagages</label>
-                <input
-                  type="number"
-                  min="1"
-                  max="12"
-                  className="input-box"
-                  value={bags}
-                  onChange={(e) => setBags(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="field-group" style={{ marginBottom: 14 }}>
-              <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>URL de l&apos;image</label>
-              <input
-                type="url"
-                placeholder="https://..."
-                className="input-box"
-                value={image}
-                onChange={(e) => setImage(e.target.value)}
-              />
-            </div>
-
-            <div className="field-group" style={{ marginBottom: 18 }}>
-              <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>
-                Agences / Villes où le véhicule est proposé :
-              </label>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
-                {MOROCCO_AGENCIES.map((m) => (
-                  <label
-                    key={m.city}
-                    className="checkbox-inline"
-                    style={{
-                      background: '#f3f4f6',
-                      padding: '5px 10px',
-                      borderRadius: 6,
-                      fontSize: '0.82rem',
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selectedCities.includes(m.city)}
-                      onChange={() => handleCityToggle(m.city)}
-                    />
-                    {m.city}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <button type="submit" className="btn-green">
-              Enregistrer le véhicule dans la flotte
-            </button>
-          </form>
-        )}
+        {showAddForm && <CarForm agencies={agencies} onCreate={handleCreateCar} />}
 
         <div
           style={{
@@ -342,204 +115,62 @@ export default function AdminDashboardPage() {
               className={`tab-btn ${activeTab === 'fleet' ? 'active' : ''}`}
               onClick={() => setActiveTab('fleet')}
             >
-              <Car size={17} /> Gestion de la Flotte ({cars.length})
+              <Car size={17} /> Flotte ({visibleCars.length})
             </button>
             <button
               type="button"
               className={`tab-btn ${activeTab === 'bookings' ? 'active' : ''}`}
               onClick={() => setActiveTab('bookings')}
             >
-              <CalendarCheck size={17} /> Réservations Clients ({bookings.length})
+              <CalendarCheck size={17} /> Réservations ({visibleBookings.length})
             </button>
-          </div>
-
-          {activeTab === 'fleet' && (
             <button
               type="button"
-              onClick={resetDefaultFleet}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                background: '#ffffff',
-                border: '1px solid #d1d5db',
-                borderRadius: 6,
-                padding: '8px 12px',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-              }}
+              className={`tab-btn ${activeTab === 'agencies' ? 'active' : ''}`}
+              onClick={() => setActiveTab('agencies')}
             >
-              <RotateCcw size={14} /> Réinitialiser flotte par défaut
+              <Building2 size={17} /> Agences ({agencies.length})
             </button>
-          )}
-        </div>
-
-        {activeTab === 'fleet' ? (
-          <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Véhicule</th>
-                  <th>Catégorie</th>
-                  <th>Specs</th>
-                  <th>Prix / Jour (MAD)</th>
-                  <th>Disponibilité</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cars.map((car) => {
-                  const isAvailable = car.available !== false;
-                  return (
-                    <tr key={car.id}>
-                      <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                          <img
-                            src={car.image}
-                            alt={car.name}
-                            style={{ width: 68, height: 46, objectFit: 'cover', borderRadius: 6 }}
-                          />
-                          <div>
-                            <strong>{car.name}</strong>
-                            <div style={{ fontSize: '0.76rem', color: '#6b7280' }}>
-                              {car.cities.slice(0, 3).join(', ')}
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <span className="badge-cat">{car.categoryLabel}</span>
-                      </td>
-                      <td style={{ fontSize: '0.82rem', color: '#4b5563' }}>
-                        {car.transmission} • {car.fuel}
-                      </td>
-                      <td>
-                        <input
-                          type="number"
-                          value={car.pricePerDay}
-                          onChange={(e) => updateCarPrice(car.id, e.target.value)}
-                          style={{
-                            width: 85,
-                            padding: '5px 8px',
-                            border: '1px solid #d1d5db',
-                            borderRadius: 5,
-                            fontWeight: 700,
-                          }}
-                        />
-                      </td>
-                      <td>
-                        <button
-                          type="button"
-                          onClick={() => toggleCarAvailability(car.id)}
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 6,
-                            padding: '6px 12px',
-                            borderRadius: 999,
-                            border: 'none',
-                            fontWeight: 700,
-                            fontSize: '0.78rem',
-                            cursor: 'pointer',
-                            background: isAvailable ? '#dcfce7' : '#fee2e2',
-                            color: isAvailable ? '#166534' : '#991b1b',
-                          }}
-                        >
-                          {isAvailable ? (
-                            <>
-                              <CheckCircle2 size={14} /> Disponible
-                            </>
-                          ) : (
-                            <>
-                              <XCircle size={14} /> Indisponible
-                            </>
-                          )}
-                        </button>
-                      </td>
-                      <td>
-                        <button
-                          type="button"
-                          onClick={() => deleteCar(car.id)}
-                          style={{
-                            background: '#fee2e2',
-                            color: '#b91c1c',
-                            border: 'none',
-                            borderRadius: 6,
-                            padding: '7px 10px',
-                            cursor: 'pointer',
-                          }}
-                          title="Supprimer ce véhicule"
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
           </div>
-        ) : (
-          <div className="admin-table-wrap">
-            {bookings.length === 0 ? (
-              <div style={{ padding: 36, textAlign: 'center', color: '#6b7280' }}>
-                Aucune réservation client enregistrée pour le moment.
-              </div>
-            ) : (
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Réf.</th>
-                    <th>Client</th>
-                    <th>Véhicule</th>
-                    <th>Agence & Durée</th>
-                    <th>Total</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {bookings.map((b) => (
-                    <tr key={b.reference}>
-                      <td>
-                        <strong>{b.reference}</strong>
-                      </td>
-                      <td>
-                        <div>{b.fullName}</div>
-                        <div style={{ fontSize: '0.78rem', color: '#6b7280' }}>{b.phone}</div>
-                      </td>
-                      <td>{b.carName}</td>
-                      <td>
-                        {b.city} ({b.days} j)
-                      </td>
-                      <td>
-                        <strong style={{ color: '#009900' }}>{b.totalPrice} MAD</strong>
-                      </td>
-                      <td>
-                        <button
-                          type="button"
-                          onClick={() => cancelBooking(b.reference)}
-                          style={{
-                            background: '#fee2e2',
-                            color: '#b91c1c',
-                            border: 'none',
-                            borderRadius: 6,
-                            padding: '6px 10px',
-                            fontSize: '0.8rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                          }}
-                        >
-                          Supprimer
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            {activeTab !== 'agencies' && (
+              <select
+                className="filter-select"
+                value={agencyFilter}
+                onChange={(e) => setAgencyFilter(e.target.value)}
+              >
+                <option value="all">Toutes les agences</option>
+                <option value="hq">AtlasCar (siège)</option>
+                {agencies.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name} — {a.city}
+                  </option>
+                ))}
+              </select>
+            )}
+
+            {activeTab === 'fleet' && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm('Remettre la flotte par défaut ? Les véhicules ajoutés seront perdus.')) {
+                    resetDefaultFleet();
+                  }
+                }}
+                className="btn-small"
+              >
+                <RotateCcw size={14} /> Réinitialiser flotte par défaut
+              </button>
             )}
           </div>
+        </div>
+
+        {activeTab === 'fleet' && <FleetTable cars={visibleCars} showAgency />}
+        {activeTab === 'bookings' && (
+          <BookingsTable bookings={visibleBookings} showAgency allowDelete />
         )}
+        {activeTab === 'agencies' && <AgenciesPanel />}
       </div>
     </div>
   );

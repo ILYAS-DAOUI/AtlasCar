@@ -130,7 +130,7 @@ export const VEHICLE_CATEGORIES = [
   },
 ];
 
-export const INITIAL_CARS_FLEET = [
+const BASE_CARS_FLEET = [
   {
     id: 'dacia-sandero-stepway',
     name: 'Dacia Sandero Stepway',
@@ -267,7 +267,6 @@ export const INITIAL_CARS_FLEET = [
     cities: ['Casablanca', 'Marrakech', 'Agadir', 'Tanger', 'Oujda'],
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
   },
- 
   {
     id: 'dacia-logan-diesel',
     name: 'Dacia Logan 2026',
@@ -328,7 +327,6 @@ export const INITIAL_CARS_FLEET = [
     cities: ['Marrakech', 'Ouarzazate', 'Errachidia', 'Tinghir', 'Merzouga', 'Dakhla', 'Agadir'],
     image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
   },
-
   {
     id: 'bmw-m5-competition',
     name: 'BMW M5 Competition',
@@ -389,7 +387,6 @@ export const INITIAL_CARS_FLEET = [
     cities: ['Marrakech', 'Ouarzazate', 'Merzouga', 'Errachidia', 'Tinghir', 'Dakhla'],
     image: 'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=800&q=80',
   },
-
   {
     id: 'tesla-model-3',
     name: 'Tesla Model 3 Long Range',
@@ -405,161 +402,6 @@ export const INITIAL_CARS_FLEET = [
     cities: ['Casablanca', 'Rabat', 'Marrakech', 'Tanger'],
     image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80',
   },
-
-  {
-    id: 'mercedes-vito-tourer',
-    name: 'Mercedes-Benz Vito 9 Places',
-    category: 'utilitaire',
-    categoryLabel: 'Minibus & Utilitaire',
-    transmission: 'Automatique',
-    fuel: 'Diesel',
-    seats: 9,
-    bags: 7,
-    ac: true,
-    available: true,
-    pricePerDay: 950,
-    cities: ['Casablanca', 'Marrakech', 'Agadir','Agadir', 'Fès', 'Tanger', 'Ouarzazate'],
-    image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80',
-  },
-  // سيارات اقتصادية ورائجة في المغرب
-  {
-    id: 'dacia-logan-diesel',
-    name: 'Dacia Logan 2026',
-    category: 'voiture',
-    categoryLabel: 'Voiture Économique',
-    transmission: 'Manuelle',
-    fuel: 'Diesel',
-    seats: 5,
-    bags: 3,
-    ac: true,
-    available: true,
-    pricePerDay: 260,
-    cities: ['Casablanca', 'Marrakech', 'Agadir', 'Rabat', 'Tanger', 'Fès', 'Beni Mellal', 'Errachidia'],
-    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 'hyundai-i20',
-    name: 'Hyundai i20',
-    category: 'voiture',
-    categoryLabel: 'Citadine',
-    transmission: 'Automatique',
-    fuel: 'Essence',
-    seats: 5,
-    bags: 2,
-    ac: true,
-    available: true,
-    pricePerDay: 320,
-    cities: ['Casablanca', 'Marrakech', 'Rabat', 'Tanger', 'Dakhla'],
-    image: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 'volkswagen-golf-8',
-    name: 'Volkswagen Golf 8 R-Line',
-    category: 'voiture',
-    categoryLabel: 'Compacte Premium',
-    transmission: 'Automatique',
-    fuel: 'Diesel',
-    seats: 5,
-    bags: 3,
-    ac: true,
-    available: true,
-    pricePerDay: 550,
-    cities: ['Casablanca', 'Marrakech', 'Rabat', 'Tanger', 'Agadir'],
-    image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 'dacia-duster-4x4',
-    name: 'Dacia Duster 4x4',
-    category: 'voiture',
-    categoryLabel: 'SUV Tout-Terrain',
-    transmission: 'Manuelle',
-    fuel: 'Diesel',
-    seats: 5,
-    bags: 4,
-    ac: true,
-    available: true,
-    pricePerDay: 450,
-    cities: ['Marrakech', 'Ouarzazate', 'Errachidia', 'Tinghir', 'Merzouga', 'Dakhla', 'Agadir'],
-    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
-  },
-
-,  {
-    id: 'bmw-m5-competition',
-    name: 'BMW M5 Competition',
-    category: 'prestige',
-    categoryLabel: 'Sport & Prestige',
-    transmission: 'Automatique',
-    fuel: 'Essence',
-    seats: 5,
-    bags: 3,
-    ac: true,
-    available: true,
-    pricePerDay: 2400,
-    cities: ['Casablanca', 'Marrakech', 'Rabat', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 'audi-rs6-avant',
-    name: 'Audi RS6 Avant',
-    category: 'prestige',
-    categoryLabel: 'Sport & Prestige',
-    transmission: 'Automatique',
-    fuel: 'Essence',
-    seats: 5,
-    bags: 4,
-    ac: true,
-    available: true,
-    pricePerDay: 2600,
-    cities: ['Casablanca', 'Marrakech', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 'porsche-macan-gts',
-    name: 'Porsche Macan GTS',
-    category: 'prestige',
-    categoryLabel: 'SUV Prestige',
-    transmission: 'Automatique',
-    fuel: 'Essence',
-    seats: 5,
-    bags: 4,
-    ac: true,
-    available: true,
-    pricePerDay: 1950,
-    cities: ['Casablanca', 'Marrakech', 'Agadir', 'Rabat'],
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    id: 'toyota-land-cruiser-prado',
-    name: 'Toyota Land Cruiser Prado 4x4',
-    category: 'prestige',
-    categoryLabel: '4x4 Désert & Prestige',
-    transmission: 'Automatique',
-    fuel: 'Diesel',
-    seats: 7,
-    bags: 5,
-    ac: true,
-    available: true,
-    pricePerDay: 1450,
-    cities: ['Marrakech', 'Ouarzazate', 'Merzouga', 'Errachidia', 'Tinghir', 'Dakhla'],
-    image: 'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=800&q=80',
-  },
-
-  {
-    id: 'tesla-model-3',
-    name: 'Tesla Model 3 Long Range',
-    category: 'electrique',
-    categoryLabel: '100% Électrique',
-    transmission: 'Automatique',
-    fuel: 'Électrique',
-    seats: 5,
-    bags: 3,
-    ac: true,
-    available: true,
-    pricePerDay: 890,
-    cities: ['Casablanca', 'Rabat', 'Marrakech', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80',
-  },
-
   {
     id: 'mercedes-vito-tourer',
     name: 'Mercedes-Benz Vito 9 Places',
@@ -576,6 +418,21 @@ export const INITIAL_CARS_FLEET = [
     image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80',
   },
 ];
+
+// Comptes des agences partenaires (démo). L'admin peut en créer d'autres depuis son dashboard.
+// Connexion possible avec l'e-mail OU le code agence + le mot de passe.
+export const DEMO_AGENCIES = [
+  { id: 'ag-casa', name: 'Atlas Casa Premium', city: 'Casablanca', email: 'casa@atlascar.ma', code: 'AG-CASA', password: 'agence123' },
+  { id: 'ag-rak', name: 'Atlas Marrakech Cars', city: 'Marrakech', email: 'marrakech@atlascar.ma', code: 'AG-RAK', password: 'agence123' },
+  { id: 'ag-tng', name: 'Atlas Tanger Location', city: 'Tanger', email: 'tanger@atlascar.ma', code: 'AG-TNG', password: 'agence123' },
+];
+
+// Flotte de départ : chaque véhicule est rattaché à une agence démo et a un stock (quantity).
+export const INITIAL_CARS_FLEET = BASE_CARS_FLEET.map((car, index) => ({
+  ...car,
+  quantity: car.quantity ?? 2 + (index % 4),
+  agencyId: car.agencyId ?? DEMO_AGENCIES[index % DEMO_AGENCIES.length].id,
+}));
 
 export const FAQ_ITEMS = [
   {

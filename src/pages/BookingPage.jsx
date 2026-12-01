@@ -3,14 +3,18 @@ import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom'
 import { CheckCircle2, Shield, Navigation, Baby, ArrowLeft } from 'lucide-react';
 import { MOROCCO_AGENCIES } from '../data/carsData';
 import { useApp } from '../context/AppContext';
+import { carStats, isCarBookable } from '../utils/stats';
 
 export default function BookingPage() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { cars, addBooking, currentUser } = useApp();
+  const { cars, bookings, addBooking, currentUser } = useApp();
 
   const car = cars.find((c) => c.id === id) || cars[0];
+  // Stock : le véhicule n'est réservable que s'il reste au moins une unité
+  const stock = carStats(car, bookings);
+  const bookable = isCarBookable(car, bookings);
 
   const [city, setCity] = useState(searchParams.get('ville') || car.cities[0] || 'Casablanca');
   const [days, setDays] = useState(3);
@@ -39,12 +43,14 @@ export default function BookingPage() {
 
   const handleConfirmBooking = (e) => {
     e.preventDefault();
+    if (!bookable) return;
     const bookingReference = `EUR-${Math.floor(100000 + Math.random() * 900000)}`;
     const newBooking = {
       reference: bookingReference,
       carId: car.id,
       carName: car.name,
       carImage: car.image,
+      agencyId: car.agencyId ?? null,
       city,
       days: Number(days),
       driverAge,
@@ -157,7 +163,9 @@ export default function BookingPage() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                 >
-                  {MOROCCO_AGENCIES.map((m) => (
+                  {MOROCCO_AGENCIES.filter(
+                    (m) => car.cities.length === 0 || car.cities.includes(m.city)
+                  ).map((m) => (
                     <option key={m.city} value={m.city}>
                       {m.city}
                     </option>
@@ -264,7 +272,29 @@ export default function BookingPage() {
               />
             </div>
 
-            <button type="submit" className="btn-yellow" style={{ width: '100%' }}>
+            {!bookable && (
+              <p
+                style={{
+                  background: '#fef2f2',
+                  border: '1px solid #fecaca',
+                  color: '#b91c1c',
+                  padding: 10,
+                  borderRadius: 6,
+                  fontSize: '0.86rem',
+                  marginBottom: 12,
+                }}
+              >
+                Ce véhicule n&apos;est plus disponible à la réservation (stock épuisé ou
+                indisponible).
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="btn-yellow"
+              style={{ width: '100%', opacity: bookable ? 1 : 0.5 }}
+              disabled={!bookable}
+            >
               Confirmer la réservation ({totalPrice} MAD)
             </button>
           </form>
@@ -307,6 +337,10 @@ export default function BookingPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>Durée sélectionnée :</span>
                 <strong>{days} jour(s)</strong>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span>Unités restantes :</span>
+                <strong>{stock.remaining}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span>Agence :</span>

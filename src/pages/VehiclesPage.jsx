@@ -3,9 +3,10 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Users, Briefcase, Fuel, Settings2, MapPin, SlidersHorizontal, Ban } from 'lucide-react';
 import { MOROCCO_AGENCIES, VEHICLE_CATEGORIES } from '../data/carsData';
 import { useApp } from '../context/AppContext';
+import { carStats, isCarBookable } from '../utils/stats';
 
 export default function VehiclesPage() {
-  const { cars } = useApp();
+  const { cars, bookings } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [selectedCategory, setSelectedCategory] = useState(
@@ -45,7 +46,7 @@ export default function VehiclesPage() {
       }
 
       if (onlyAvailable) {
-        result = result.filter((car) => car.available !== false);
+        result = result.filter((car) => isCarBookable(car, bookings));
       }
 
       result.sort((a, b) =>
@@ -57,7 +58,7 @@ export default function VehiclesPage() {
     }, 150);
 
     return () => clearTimeout(timer);
-  }, [cars, selectedCategory, selectedCity, transmission, onlyAvailable, sortOrder]);
+  }, [cars, bookings, selectedCategory, selectedCity, transmission, onlyAvailable, sortOrder]);
 
   const handleCategoryChange = (cat) => {
     setSelectedCategory(cat);
@@ -221,7 +222,8 @@ export default function VehiclesPage() {
             ) : (
               <div className="cars-grid">
                 {filteredCars.map((car) => {
-                  const isAvailable = car.available !== false;
+                  const stock = carStats(car, bookings);
+                  const isAvailable = isCarBookable(car, bookings);
                   return (
                     <div key={car.id} className={`car-card ${!isAvailable ? 'unavailable' : ''}`}>
                       <img src={car.image} alt={car.name} className="car-card-img" />
@@ -261,6 +263,11 @@ export default function VehiclesPage() {
                           <MapPin size={14} color="#009900" />
                           <span>Disponible à : {car.cities.slice(0, 4).join(', ')}...</span>
                         </div>
+                        {isAvailable && stock.remaining <= 2 && (
+                          <div style={{ fontSize: '0.78rem', color: '#b45309', fontWeight: 600 }}>
+                            Plus que {stock.remaining} disponible(s)
+                          </div>
+                        )}
 
                         <div className="car-card-footer">
                           <div className="price-tag">

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Search, CalendarCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { getStatus, STATUS_ACTIVE, STATUS_DONE } from '../utils/stats';
 
 export default function ManageBookingPage() {
   const { bookings, cancelBooking } = useApp();
@@ -84,13 +85,13 @@ export default function ManageBookingPage() {
                         marginLeft: 8,
                         fontSize: '0.75rem',
                         fontWeight: 700,
-                        color: '#065f46',
-                        background: '#d1fae5',
+                        color: getStatus(booking) === STATUS_DONE ? '#065f46' : getStatus(booking) === STATUS_ACTIVE ? '#92400e' : '#4b5563',
+                        background: getStatus(booking) === STATUS_DONE ? '#d1fae5' : getStatus(booking) === STATUS_ACTIVE ? '#fef3c7' : '#e5e7eb',
                         padding: '2px 8px',
                         borderRadius: 999,
                       }}
                     >
-                      {booking.status || 'Confirmée'}
+                      {getStatus(booking)}
                     </span>
                     <h3 style={{ fontSize: '1.1rem', fontWeight: 700 }}>{booking.carName}</h3>
                     <p style={{ fontSize: '0.86rem', color: '#4b5563' }}>
@@ -107,6 +108,7 @@ export default function ManageBookingPage() {
                   <div className="price-tag" style={{ marginBottom: 8 }}>
                     {booking.totalPrice} MAD
                   </div>
+                  {getStatus(booking) === STATUS_ACTIVE && (
                   <button
                     type="button"
                     onClick={() => cancelBooking(booking.reference)}
@@ -126,6 +128,7 @@ export default function ManageBookingPage() {
                   >
                     <Trash2 size={15} /> Annuler
                   </button>
+                  )}
                 </div>
               </div>
             ))}
