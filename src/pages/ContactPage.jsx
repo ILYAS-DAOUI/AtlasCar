@@ -23,7 +23,7 @@ export default function ContactPage() {
       <div className="container">
         <h1 className="section-title">Nos agences au Maroc & Service Client</h1>
         <p className="section-subtitle">
-          Retrouvez-nous dans les aéroports et centres-villes des 10 principales villes du Maroc.
+          Retrouvez-nous dans les centres-villes des 10 principales villes du Maroc.
         </p>
 
         <div className="explore-grid" style={{ alignItems: 'start', marginBottom: 42 }}>

@@ -9,7 +9,7 @@ const labelStyle = { fontSize: '0.84rem', fontWeight: 600 };
 export default function AgenciesPanel() {
   const { agencies, cars, bookings, addAgency, deleteAgency, updateAgencyPassword } = useApp();
 
-  const [showForm, setShowForm] = useState(false);
+  const [showForm, setShowForm] = useStazte(false);
   const [name, setName] = useState('');
   const [city, setCity] = useState(MOROCCO_AGENCIES[0].city);
   const [email, setEmail] = useState('');

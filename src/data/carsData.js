@@ -3,14 +3,12 @@ export const MOROCCO_AGENCIES = [
     city: 'Casablanca',
     agencies: [
       { id: 'cas-centre', name: 'Location de voiture Casablanca Centre', address: '144 Avenue des FAR, Casablanca' },
-      { id: 'cas-aero', name: 'Location de voiture Casablanca Aéroport', address: 'Aéroport Mohammed V, Terminal 1 & 2' },
     ],
   },
   {
     city: 'Marrakech',
     agencies: [
       { id: 'rak-ville', name: 'Location de voiture Marrakech Ville', address: '63 Boulevard Zerktouni, Guéliz' },
-      { id: 'rak-aero', name: 'Location de voiture Marrakech Aéroport', address: 'Aéroport Marrakech-Ménara' },
       { id: 'rak-agdal', name: 'Location de voiture Marrakech Agdal', address: 'Zone Touristique Agdal, Marrakech' },
     ],
   },
@@ -18,75 +16,66 @@ export const MOROCCO_AGENCIES = [
     city: 'Agadir',
     agencies: [
       { id: 'aga-ville', name: 'Location de voiture Agadir Ville', address: 'Boulevard Mohammed V, Agadir' },
-      { id: 'aga-aero', name: 'Location de voiture Agadir Aéroport', address: 'Aéroport Agadir-Al Massira' },
     ],
   },
   {
     city: 'Essaouira',
     agencies: [
-      { id: 'esu-aero', name: 'Location de voiture Essaouira Aéroport', address: 'Aéroport Essaouira-Mogador' },
+      { id: 'esu-centre', name: 'Location de voiture Essaouira Centre', address: 'Centre-ville, Essaouira' },
     ],
   },
   {
     city: 'Rabat',
     agencies: [
       { id: 'rba-ville', name: 'Location de voiture Rabat Ville', address: '28 Avenue Moulay Youssef, Rabat' },
-      { id: 'rba-aero', name: 'Location de voiture Rabat Aéroport', address: 'Aéroport Rabat-Salé' },
     ],
   },
   {
     city: 'Oujda',
     agencies: [
       { id: 'oud-centre', name: 'Location de voiture Oujda Centre', address: 'Boulevard Derfoufi, Oujda' },
-      { id: 'oud-aero', name: 'Location de voiture Oujda Aéroport', address: 'Aéroport Oujda-Angads' },
     ],
   },
   {
     city: 'Nador',
     agencies: [
-      { id: 'ndr-aero', name: 'Location de voiture Nador Aéroport', address: 'Aéroport Nador-El Aroui' },
+      { id: 'ndr-centre', name: 'Location de voiture Nador Centre', address: 'Centre-ville, Nador' },
     ],
   },
   {
     city: 'Tanger',
     agencies: [
       { id: 'tng-centre', name: 'Location de voiture Tanger Centre', address: '42 Boulevard Pasteur, Tanger' },
-      { id: 'tng-aero', name: 'Location de voiture Tanger Aéroport', address: 'Aéroport Tanger-Ibn Battouta' },
     ],
   },
   {
     city: 'Fès',
     agencies: [
       { id: 'fez-centre', name: 'Location de voiture Fès Centre', address: 'Avenue Hassan II, Fès' },
-      { id: 'fez-aero', name: 'Location de voiture Fès Aéroport', address: 'Aéroport Fès-Saïss' },
     ],
   },
   {
     city: 'Ouarzazate',
     agencies: [
       { id: 'ozz-centre', name: 'Location de voiture Ouarzazate Centre', address: 'Boulevard Mohammed V, Ouarzazate' },
-      { id: 'ozz-aero', name: 'Location de voiture Ouarzazate Aéroport', address: 'Aéroport de Ouarzazate' },
     ],
   },
   {
     city: 'Dakhla',
     agencies: [
       { id: 'dkh-centre', name: 'Location de voiture Dakhla Centre', address: 'Avenue Mohammed V, Dakhla' },
-      { id: 'dkh-aero', name: 'Location de voiture Dakhla Aéroport', address: 'Aéroport de Dakhla' },
     ],
   },
   {
     city: 'Beni Mellal',
     agencies: [
       { id: 'bml-centre', name: 'Location de voiture Beni Mellal Centre', address: 'Avenue Hassan II, Beni Mellal' },
-      { id: 'bml-aero', name: 'Location de voiture Beni Mellal Aéroport', address: 'Aéroport Beni Mellal' },
     ],
   },
   {
     city: 'Errachidia',
     agencies: [
       { id: 'err-centre', name: 'Location de voiture Errachidia Centre', address: 'Avenue Moulay Ali Cherif, Errachidia' },
-      { id: 'err-aero', name: 'Location de voiture Errachidia Aéroport', address: 'Aéroport Moulay Ali Cherif' },
     ],
   },
   {
@@ -129,6 +118,11 @@ export const VEHICLE_CATEGORIES = [
   },
 ];
 
+// Photos des véhicules : fichiers de Wikimedia Commons (licences libres), un par modèle.
+// Chaque nom de fichier correspond au modèle affiché dans la fiche.
+const carPhoto = (fileName) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}?width=800`;
+
 const BASE_CARS_FLEET = [
   {
     id: 'dacia-sandero-stepway',
@@ -144,7 +138,7 @@ const BASE_CARS_FLEET = [
     pricePerDay: 290,
     cities: ['Casablanca', 'Marrakech', 'Agadir', 'Rabat', 'Tanger',
        'Fès', 'Ouarzazate','Merzouga','Tinghir','Beni Mellal','Dakhla','Errachidia',],
-    image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=800&auto=format&fit=crop',
+    image: carPhoto('Dacia_Sandero_Stepway.JPG'),
   },
   {
     id: 'renault-clio-5',
@@ -159,7 +153,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 340,
     cities: ['Casablanca', 'Marrakech', 'Rabat','Tinghir', 'Tanger', 'Agadir'],
-    image: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?q=80&w=800&auto=format&fit=crop',
+    image: carPhoto('Renault_Clio_V_(2023)_1X7A1577.jpg'),
   },
   {
     id: 'peugeot-208-gt',
@@ -174,7 +168,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 360,
     cities: ['Casablanca', 'Marrakech','Tinghir', 'Rabat', 'Fès', 'Essaouira'],
-    image: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2020_Peugeot_208_GT_Line_PureTech_1.2_Front.jpg'),
   },
   {
     id: 'toyota-corolla-hybrid',
@@ -189,7 +183,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 520,
     cities: ['Casablanca', 'Rabat', 'Marrakech', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2019_Toyota_Corolla_Icon_Tech_VVT-i_Hybrid_1.8.jpg'),
   },
   {
     id: 'hyundai-kona-electric',
@@ -204,7 +198,7 @@ const BASE_CARS_FLEET = [
     available: false,
     pricePerDay: 580,
     cities: ['Casablanca', 'Rabat', 'Marrakech'],
-    image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2020_Hyundai_Kona_Electric_in_Chalk_White,_front_left.jpg'),
   },
   {
     id: 'mercedes-classe-c',
@@ -219,7 +213,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 1150,
     cities: ['Casablanca', 'Marrakech', 'Rabat', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('Mercedes-Benz_C200_AVANTGARDE_(W206)_front.jpg'),
   },
   {
     id: 'range-rover-evoque',
@@ -234,7 +228,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 1390,
     cities: ['Marrakech', 'Casablanca', 'Agadir', 'Ouarzazate'],
-    image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2019_Land_Rover_Range_Rover_Evoque_First_Edition_D180_Automatic_2.0_Front.jpg'),
   },
   {
     id: 'dacia-dokker-van',
@@ -249,7 +243,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 350,
     cities: ['Casablanca', 'Rabat', 'Tanger', 'Oujda', 'Nador', 'Fès'],
-    image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2012_Dacia_Dokker.JPG'),
   },
   {
     id: 'renault-master-fourgon',
@@ -264,7 +258,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 620,
     cities: ['Casablanca', 'Marrakech', 'Agadir', 'Tanger', 'Oujda'],
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2017_Renault_Master_(X62)_SWB_van_(2018-11-22)_01.jpg'),
   },
   {
     id: 'dacia-logan-diesel',
@@ -279,7 +273,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 260,
     cities: ['Casablanca', 'Marrakech', 'Agadir', 'Rabat', 'Tanger', 'Fès', 'Beni Mellal', 'Errachidia'],
-    image: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=800&auto=format&fit=crop',
+    image: carPhoto('2021_Dacia_Logan_III_(front).jpg'),
   },
   {
     id: 'hyundai-i20',
@@ -294,7 +288,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 320,
     cities: ['Casablanca', 'Marrakech', 'Rabat', 'Tanger', 'Dakhla'],
-    image: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('Hyundai_i20_48V_Mild_Hybrid_2023.jpg'),
   },
   {
     id: 'volkswagen-golf-8',
@@ -309,7 +303,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 550,
     cities: ['Casablanca', 'Marrakech', 'Rabat', 'Tanger', 'Agadir'],
-    image: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2024_Volkswagen_Golf_R-Line_TSI_-_1498cc_1.5_(150PS)_Petrol_-_Reflex_Silver_-_02-2024,_Front.jpg'),
   },
   {
     id: 'dacia-duster-4x4',
@@ -324,7 +318,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 450,
     cities: ['Marrakech', 'Ouarzazate', 'Errachidia', 'Tinghir', 'Merzouga', 'Dakhla', 'Agadir'],
-    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('Dacia_Duster_III.jpg'),
   },
   {
     id: 'bmw-m5-competition',
@@ -339,7 +333,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 2400,
     cities: ['Casablanca', 'Marrakech', 'Rabat', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('BMW_M5_Competition_(F90)_front.jpg'),
   },
   {
     id: 'audi-rs6-avant',
@@ -354,7 +348,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 2600,
     cities: ['Casablanca', 'Marrakech', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('Audi_RS6_Avant_C8_1X7A0305.jpg'),
   },
   {
     id: 'porsche-macan-gts',
@@ -369,7 +363,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 1950,
     cities: ['Casablanca', 'Marrakech', 'Agadir', 'Rabat'],
-    image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('Porsche_Macan_GTS.jpg'),
   },
   {
     id: 'toyota-land-cruiser-prado',
@@ -384,7 +378,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 1450,
     cities: ['Marrakech', 'Ouarzazate', 'Merzouga', 'Errachidia', 'Tinghir', 'Dakhla'],
-    image: 'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2013_Toyota_Land_Cruiser-Prado_01.jpg'),
   },
   {
     id: 'tesla-model-3',
@@ -399,7 +393,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 890,
     cities: ['Casablanca', 'Rabat', 'Marrakech', 'Tanger'],
-    image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('2019_Tesla_Model_3_Long_Range_Dual_Motor_in_Red_Multi-Coat,_front_left,_2021-05-30.jpg'),
   },
   {
     id: 'mercedes-vito-tourer',
@@ -414,7 +408,7 @@ const BASE_CARS_FLEET = [
     available: true,
     pricePerDay: 950,
     cities: ['Casablanca', 'Marrakech', 'Agadir', 'Fès', 'Tanger', 'Ouarzazate'],
-    image: 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80',
+    image: carPhoto('Mercedes-Benz_Vito_Tourer_W447_Vorderansicht.jpg'),
   },
 ];
 
@@ -436,7 +430,7 @@ export const INITIAL_CARS_FLEET = BASE_CARS_FLEET.map((car, index) => ({
 export const FAQ_ITEMS = [
   {
     q: 'Pourquoi AtlasCar Maroc ?',
-    a: 'AtlasCar Maroc dispose d’un réseau de plus de 20 agences dans les principaux aéroports et centres-villes du Royaume, d’une flotte récente entretenue selon la norme ISO 9001 et d’une assistance 24h/24 et 7j/7.',
+    a: 'AtlasCar Maroc dispose d’un réseau de plus de 20 agences dans les principaux   centres-villes du Royaume, d’une flotte récente entretenue selon la norme ISO 9001 et d’une assistance 24h/24 et 7j/7.',
   },
   {
     q: 'Comment puis-je réserver un véhicule chez AtlasCar Maroc ?',

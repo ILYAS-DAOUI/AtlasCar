@@ -78,7 +78,7 @@ export default function BookingSearchWidget({ initialCity = '', initialCategory 
                 <option value="">Départ et lieu de retour (Toutes les villes)</option>
                 {allCities.map((city) => (
                   <option key={city} value={city}>
-                    {city} - Centre & Aéroport
+                    {city} - Centre 
                   </option>
                 ))}
               </select>
@@ -94,7 +94,7 @@ export default function BookingSearchWidget({ initialCity = '', initialCategory 
                   <option value="">Choisir l&apos;agence de retour</option>
                   {allCities.map((city) => (
                     <option key={city} value={city}>
-                      {city} - Centre & Aéroport
+                      {city} - Centre 
                     </option>
                   ))}
                 </select>
